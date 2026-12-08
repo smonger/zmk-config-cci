@@ -1,11 +1,10 @@
-/* Korn split — terminal tabs layout v2
+/* Korn split — travel mirror (symmetric halves), main nav layer
  *
  * Matrix: 12-wide interleaved rows (left 6 outer→inner, right 6 inner→outer),
- * then thumbs (L outer→inner, R inner→outer).
+ * then thumbs (L outer→inner, R inner→outer). L/R same binding per seat *.n.
+ * Diagram: docs/overlays/korn-travel-mirror-cheatsheet.html
  *
- * Layers: navigation (0), passthrough (1), pointer (2).
- * LT0 / RT2 hold layer 2; tap Option / Space (RT2 tap TBD).
- * Main L1.5 = Backspace; R0.3 = cmd_tab; pointer L0.5 = LG(L); L1.4–L1.5 scroll; R0.1 cut_line; LT1 = F18.
+ * Layers: navigation (0), passthrough (1), pointer (2) — pointer unchanged (desk).
  * One-shot tap macros for window/tab/Cmd chords (no macOS key-repeat).
  * hjkl arrows use press/pause/release macros for OS key repeat on layer 0.
  */
@@ -170,20 +169,20 @@
 
         navigation_layer {
             bindings = <
-                /* Top: L0.0–L0.5 | R0.0–R0.5 */
-                &none  &none  &new_window  &kp LG(SPACE)  &kp LC(LG(F))  &kp ESC
-                &kp LC(LS(TAB))  &kp LC(TAB)  &kp LGUI  &cmd_tab  &none  &none
+                /* Top: L0.0–L0.5 | R0.0–R0.5 — travel symmetric */
+                &kp ESC  &new_tab  &paste_plain  &next_window  &clear_input_line  &kp F18
+                &kp ESC  &new_tab  &paste_plain  &next_window  &clear_input_line  &kp F18
 
-                /* Home: L1.0–L1.5 | R1.0–R1.5 */
-                &none  &none  &clear_input_line  &close_window  &kp DEL  &kp BACKSPACE
-                &kp LG(LS(LEFT))  &kp LG(LS(RIGHT))  &next_window  &word_macro  &none  &none
+                /* Home: arrows + Cmd ←/→ */
+                &hold_left  &hold_down  &hold_up  &hold_right  &iterm_tab_left  &iterm_tab_right
+                &hold_left  &hold_down  &hold_up  &hold_right  &iterm_tab_left  &iterm_tab_right
 
-                /* Bottom: L2.0–L2.5 | R2.0–R2.5 — L2.2–L2.5 = vim hjkl */
-                &none  &none  &hold_left  &hold_down  &hold_up  &hold_right
-                &iterm_tab_left  &iterm_tab_right  &paste_plain  &new_tab  &none  &none
+                /* Bottom: Enter · Backspace · Delete · Cmd+Tab · Cmd · Cmd+W */
+                &kp RET  &kp BACKSPACE  &kp DEL  &cmd_tab  &kp LGUI  &close_window
+                &kp RET  &kp BACKSPACE  &kp DEL  &cmd_tab  &kp LGUI  &close_window
 
-                /* Thumbs: LT0–LT2 | RT0–RT2 */
-                &lt 2 LALT  &kp F18  &kp RET  &kp PAGE_UP  &kp PAGE_DOWN  &lt 2 SPACE
+                /* Thumbs: PgDn · PgUp · Wispr (both halves) */
+                &kp PAGE_DOWN  &kp PAGE_UP  &kp LALT  &kp PAGE_DOWN  &kp PAGE_UP  &kp LALT
             >;
         };
 

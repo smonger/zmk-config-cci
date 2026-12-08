@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Korn overlays — open locally</title>
+<style>
+  body { font: 500 14px/1.45 system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.25rem; }
+  a.card { display: block; border: 1px solid #ccc; border-radius: 8px; padding: 12px 14px; margin: 10px 0; text-decoration: none; color: inherit; }
+  a.card:hover { border-color: #e65100; background: #fff8f0; }
+  a.card strong { color: #e65100; }
+  code, pre { font-size: 12px; background: #f4f4f4; padding: 2px 6px; border-radius: 4px; }
+  pre { padding: 10px; overflow-x: auto; }
+  .muted { color: #666; font-size: 13px; }
+</style>
+<h1>Korn keyboard diagrams</h1>
+<p class="muted">These files sync from this Project’s Library into <code>files/docs/</code> on your Mac.</p>
+
+<a class="card" href="korn-travel-mirror-cheatsheet.html">
+  <strong>Travel mirror</strong> (proposal, main layer) — use for away-from-desk layout work
+</a>
+<a class="card" href="korn-whisper-cheatsheet.html">
+  <strong>Desk</strong> — main + layer 2 (current PR #4 keymap)
+</a>
+
+<h2>Open in Terminal</h2>
+<pre>STORE="$HOME/Library/Application Support/Cursor/AgentStores/cursor_agent_stores/bc-b73cd7a2-87cb-4803-87d5-8ef1040fa3d6"
+open "$STORE/files/docs/index.html"</pre>
+
+<h2>Hammerspoon F18 (travel)</h2>
+<pre>diagramPath = os.getenv("HOME") .. "/Library/Application Support/Cursor/AgentStores/cursor_agent_stores/bc-b73cd7a2-87cb-4803-87d5-8ef1040fa3d6/files/docs/korn-travel-mirror-cheatsheet.html"</pre>
+<p class="muted">Reload Hammerspoon after editing <code>~/.hammerspoon/init.lua</code>. Full notes: <a href="hammerspoon-f18-diagram.md">hammerspoon-f18-diagram.md</a></p>

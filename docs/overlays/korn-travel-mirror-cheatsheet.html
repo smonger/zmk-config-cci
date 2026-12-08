@@ -1,0 +1,86 @@
+<!doctype html><meta charset="utf-8"><title>Korn — travel mirror (proposal)</title><style>
+body{background:#fff;color:#000;padding:10px 14px;font:500 13px/1.15 system-ui,sans-serif;max-width:1000px}
+h1{margin:0 0 6px;font-size:16px}
+h2{font-size:11px;font-weight:500;margin:0 0 10px;color:#555;line-height:1.35}
+.layer-label{font-size:12px;font-weight:600;margin:0 0 4px;color:#333}
+.board{display:grid;grid-template-columns:1fr 35px 1fr}
+.half{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.gutter{border-left:2px solid #000;border-right:2px solid #000;margin:0 10px}
+.key{min-height:48px;border:1.5px solid #000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 2px;white-space:pre-line;font-size:11px}
+.promo{background:#fff3e0;border-color:#e65100;font-weight:600}
+.low{opacity:.8;border-style:dashed;color:#444}
+.arrow{background:#eef6ff}
+.thumb{background:#e8f5e9}
+.half.left-half .key.thumb-row-left:nth-child(19){grid-column:4}
+.half.left-half .key.thumb-row-left:nth-child(20){grid-column:5}
+.half.left-half .key.thumb-row-left:nth-child(21){grid-column:6}
+.half.right-half .key.thumb-row-right:nth-child(19){grid-column:1}
+.half.right-half .key.thumb-row-right:nth-child(20){grid-column:2}
+.half.right-half .key.thumb-row-right:nth-child(21){grid-column:3}
+.key.thumb-row-left{transform:translateX(-10px)}
+.key.thumb-row-right{transform:translateX(10px)}
+.small{font-size:9px;font-weight:400;margin-top:2px;line-height:1.1}
+.foot{margin-top:18px;padding-top:12px;border-top:1px solid #ccc;color:#555}
+.legend{font-size:11px;color:#444;margin:8px 0 12px}
+</style>
+<p class="layer-label">Travel — main layer · mirrored halves</p>
+<p class="legend">R0 unchanged except <strong>*.3 = Cmd ~</strong>. Home row <strong>*.0–*.5</strong> = arrows + Cmd ←/→. Bottom row <strong>*.0–*.5</strong> = Backspace · Enter · Delete · Cmd · Cmd+Tab · Cmd+W. L matches R.</p>
+<div class="board" role="img" aria-label="Travel symmetric main layer">
+<div class="half left-half">
+<div class="key low">ESC<span class="small">L0.0</span></div>
+<div class="key low">CMD T<span class="small">L0.1</span></div>
+<div class="key">PASTE<span class="small">L0.2</span></div>
+<div class="key promo">CMD ~<span class="small">L0.3</span></div>
+<div class="key">CLR LINE<span class="small">L0.4</span></div>
+<div class="key thumb">F18<span class="small">L0.5</span></div>
+<div class="key arrow">LEFT<span class="small">L1.0</span></div>
+<div class="key arrow">DOWN<span class="small">L1.1</span></div>
+<div class="key arrow">UP<span class="small">L1.2</span></div>
+<div class="key arrow">RIGHT<span class="small">L1.3</span></div>
+<div class="key">CMD ←<span class="small">L1.4</span></div>
+<div class="key">CMD →<span class="small">L1.5</span></div>
+<div class="key promo">ENTER<span class="small">L2.0</span></div>
+<div class="key promo">BACKSPACE<span class="small">L2.1</span></div>
+<div class="key promo">DELETE<span class="small">L2.2</span></div>
+<div class="key promo">CMD TAB<span class="small">L2.3</span></div>
+<div class="key promo">COMMAND<span class="small">L2.4</span></div>
+<div class="key">CMD W<span class="small">L2.5</span></div>
+<div class="key thumb thumb-row-left">PAGE
+DOWN<span class="small">LT0</span></div>
+<div class="key thumb thumb-row-left">PAGE
+UP<span class="small">LT1</span></div>
+<div class="key thumb thumb-row-left">OPTION
+WISPR<span class="small">LT2</span></div>
+</div>
+<div class="gutter"></div>
+<div class="half right-half">
+<div class="key low">ESC<span class="small">R0.0</span></div>
+<div class="key low">CMD T<span class="small">R0.1</span></div>
+<div class="key">PASTE<span class="small">R0.2</span></div>
+<div class="key promo">CMD ~<span class="small">R0.3</span></div>
+<div class="key">CLR LINE<span class="small">R0.4</span></div>
+<div class="key thumb">F18<span class="small">R0.5</span></div>
+<div class="key arrow">LEFT<span class="small">R1.0</span></div>
+<div class="key arrow">DOWN<span class="small">R1.1</span></div>
+<div class="key arrow">UP<span class="small">R1.2</span></div>
+<div class="key arrow">RIGHT<span class="small">R1.3</span></div>
+<div class="key">CMD ←<span class="small">R1.4</span></div>
+<div class="key">CMD →<span class="small">R1.5</span></div>
+<div class="key promo">ENTER<span class="small">R2.0</span></div>
+<div class="key promo">BACKSPACE<span class="small">R2.1</span></div>
+<div class="key promo">DELETE<span class="small">R2.2</span></div>
+<div class="key promo">CMD TAB<span class="small">R2.3</span></div>
+<div class="key promo">COMMAND<span class="small">R2.4</span></div>
+<div class="key">CMD W<span class="small">R2.5</span></div>
+<div class="key thumb thumb-row-right">PAGE
+DOWN<span class="small">RT0</span></div>
+<div class="key thumb thumb-row-right">PAGE
+UP<span class="small">RT1</span></div>
+<div class="key thumb thumb-row-right">OPTION
+WISPR<span class="small">RT2</span></div>
+</div>
+</div>
+<div class="foot">
+<h1>Travel mirror — Steven map</h1>
+<h2>Not flashed. R2.3 = Cmd+Tab · R2.4 = Command (both halves). Hard-reload browser if stale.</h2>
+</div>
